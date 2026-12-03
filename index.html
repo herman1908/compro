@@ -1318,6 +1318,12 @@
         <span id="chatOfflineHintText">Chatbot saat ini <strong>tidak terkoneksi</strong> — sementara chat via WA ya!</span>
         <button type="button" id="chatOfflineHintClose" aria-label="Tutup pemberitahuan">&times;</button>
     </div>
+    <!-- Popup khusus saat chatbot online: pesan dijamin langsung dijawab asisten -->
+    <div class="chat-online-hint" id="chatOnlineHint" hidden role="status" aria-live="polite">
+        <span class="chat-status-dot chat-status-dot--online" aria-hidden="true"></span>
+        <span>Asisten <strong>online</strong> — chat kamu langsung dijawab 🤖</span>
+        <button type="button" id="chatOnlineHintClose" aria-label="Tutup pemberitahuan">&times;</button>
+    </div>
     <button type="button" id="chatOfflineToggle" class="chat-offline-toggle" hidden
         aria-label="Chatbot sedang tidak terkoneksi" title="Chatbot sedang tidak terkoneksi">
         <img src="images/goggle-red.png" alt="Asisten Robo" class="rk-headset-img">
@@ -1345,6 +1351,8 @@
             var offlinePanel = document.getElementById('chatOfflinePanel');
             var offlineHint = document.getElementById('chatOfflineHint');
             var offlineHintClose = document.getElementById('chatOfflineHintClose');
+            var onlineHint = document.getElementById('chatOnlineHint');
+            var onlineHintClose = document.getElementById('chatOnlineHintClose');
             var retryBtn = document.getElementById('chatRetryBtn');
 
             var chatBundlePromise = null;
@@ -1353,6 +1361,8 @@
             var checking = false;
             var hintTimer = null;
             var hintDismissed = false;
+            var onlineHintTimer = null;
+            var onlineHintDismissed = false;
             var panelTimer = null;
 
             function initN8nChat() {
@@ -1475,6 +1485,18 @@
                 hintTimer = setTimeout(hideHint, HINT_TIMEOUT_MS);
             }
 
+            function hideOnlineHint() {
+                if (onlineHintTimer) { clearTimeout(onlineHintTimer); onlineHintTimer = null; }
+                if (onlineHint) onlineHint.hidden = true;
+            }
+
+            function showOnlineHint() {
+                if (onlineHintDismissed || !onlineHint) return;
+                onlineHint.hidden = false;
+                if (onlineHintTimer) clearTimeout(onlineHintTimer);
+                onlineHintTimer = setTimeout(hideOnlineHint, HINT_TIMEOUT_MS);
+            }
+
             function closePanel() {
                 if (panelTimer) { clearTimeout(panelTimer); panelTimer = null; }
                 if (!offlinePanel) return;
@@ -1494,6 +1516,8 @@
                     if (offlineToggle) offlineToggle.hidden = true;
                     if (offlinePanel) { offlinePanel.hidden = true; offlinePanel.classList.remove('is-hiding'); }
                     hideHint();
+                    if (changed) onlineHintDismissed = false;
+                    showOnlineHint();
                     initN8nChat().then(function (ok) {
                         if (!ok && onlineState === true) applyState(false);
                     });
@@ -1502,6 +1526,7 @@
                     document.body.classList.add('chat-force-offline');
                     if (offlineToggle) offlineToggle.hidden = false;
                     hideHint();
+                    hideOnlineHint();
                     if (changed) hintDismissed = false;
                     showHint();
                 }
@@ -1548,6 +1573,20 @@
             if (offlineHint) {
                 offlineHint.addEventListener('click', function () {
                     if (offlineToggle) offlineToggle.click();
+                });
+            }
+            if (onlineHintClose) {
+                onlineHintClose.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    onlineHintDismissed = true;
+                    hideOnlineHint();
+                });
+            }
+            if (onlineHint) {
+                onlineHint.addEventListener('click', function () {
+                    hideOnlineHint();
+                    var t = document.querySelector('.chat-window-toggle');
+                    if (t) t.click();
                 });
             }
 

@@ -1420,7 +1420,8 @@ html body .chat-input textarea{
 }
 
 /* ===== Chat offline fallback (server n8n unreachable) ===== */
-.chat-offline-hint{
+.chat-offline-hint,
+.chat-online-hint{
     position: fixed;
     right: 96px; /* nongol di kiri tombol offline */
     bottom: 38px;
@@ -1444,7 +1445,15 @@ html body .chat-input textarea{
 .chat-offline-hint strong{
     color: #F36F21;
 }
-.chat-offline-hint button{
+.chat-online-hint strong{
+    color: #1d4ed8;
+}
+.chat-status-dot--online{
+    background: #00E676;
+    box-shadow: 0 0 0 3px rgba(0,230,118,.2);
+}
+.chat-offline-hint button,
+.chat-online-hint button{
     position: absolute;
     top: 4px;
     right: 8px;
@@ -1457,7 +1466,8 @@ html body .chat-input textarea{
     opacity: 0.6;
     padding: 2px;
 }
-.chat-offline-hint button:hover{
+.chat-offline-hint button:hover,
+.chat-online-hint button:hover{
     opacity: 1;
 }
 @keyframes hintPop{
@@ -1558,7 +1568,8 @@ html body .chat-input textarea{
         right: 12px;
         bottom: 160px;
     }
-    .chat-offline-hint{
+    .chat-offline-hint,
+    .chat-online-hint{
         right: 76px;
         bottom: 30px;
         max-width: 200px;

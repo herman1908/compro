@@ -1,5 +1,5 @@
 /* RoboKomputer — Service Worker (cache aset statis) */
-var VERSION = 'rk-v5';
+var VERSION = 'rk-v6';
 var PRECACHE = VERSION + '-pre';
 var RUNTIME = VERSION + '-run';
 
