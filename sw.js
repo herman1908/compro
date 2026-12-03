@@ -1,5 +1,5 @@
 /* RoboKomputer — Service Worker (cache aset statis) */
-var VERSION = 'rk-v2';
+var VERSION = 'rk-v3';
 var PRECACHE = VERSION + '-pre';
 var RUNTIME = VERSION + '-run';
 
@@ -47,7 +47,7 @@ function isCacheable(url, request) {
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
     if (request.headers.get('range')) return false;
     if (/\.mp4$/i.test(url.pathname)) return false;
-    if (/goatcounter|laobi\.icu|trycloudflare\.com/.test(url.host)) return false;
+    if (/goatcounter|laobi\.icu|trycloudflare\.com|instabox\.tech/.test(url.host)) return false;
     if (url.origin === self.location.origin) return true;
     return /cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com/.test(url.host);
 }

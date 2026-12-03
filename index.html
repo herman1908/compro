@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'self'; form-action 'self' https://wa.me; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://gc.zgo.at https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob: https://visitor-badge.laobi.icu https://robo.goatcounter.com https://gc.zgo.at; connect-src 'self' https://robo.goatcounter.com https://gc.zgo.at https://connecticut-moscow-buf-region.trycloudflare.com https://offer-texture-apr-iso.trycloudflare.com https://cdn.jsdelivr.net; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'self'; form-action 'self' https://wa.me; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://gc.zgo.at https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob: https://visitor-badge.laobi.icu https://robo.goatcounter.com https://gc.zgo.at; connect-src 'self' https://robo.goatcounter.com https://gc.zgo.at https://5678-agq7iqsxt5h5vdkbhfdeyaoxau.instabox.tech https://cdn.jsdelivr.net; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1312,75 +1312,202 @@
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/6285216758721?text=Halo%20RoboKomputer%2C%20mau%20konsultasi%20gratis" target="_blank" rel="noopener" class="wa-float" aria-label="Chat WhatsApp" title="Chat WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
-    <!-- Chat offline fallback — muncul kalau server n8n lagi nggak bisa dihubungi -->
-    <div class="chat-offline-hint" id="chatOfflineHint" hidden>
-        🚧 Chatbot lagi <strong>under construction</strong> — sementara chat via WA ya!
-        <button type="button" id="chatOfflineHintClose" aria-label="Tutup">&times;</button>
+    <!-- Chatbot status: hijau = n8n sehat, oranye = sedang tidak terkoneksi -->
+    <div class="chat-offline-hint" id="chatOfflineHint" hidden role="status" aria-live="polite">
+        <span class="chat-status-dot" aria-hidden="true"></span>
+        <span id="chatOfflineHintText">Chatbot saat ini <strong>tidak terkoneksi</strong> — sementara chat via WA ya!</span>
+        <button type="button" id="chatOfflineHintClose" aria-label="Tutup pemberitahuan">&times;</button>
     </div>
     <button type="button" id="chatOfflineToggle" class="chat-offline-toggle" hidden
-        aria-label="Chat (sedang gangguan)" title="Chat (sedang gangguan)">
+        aria-label="Chatbot sedang tidak terkoneksi" title="Chatbot sedang tidak terkoneksi">
         <img src="images/goggle-red.png" alt="Asisten Robo" class="rk-headset-img">
     </button>
-    <div class="chat-offline-panel" id="chatOfflinePanel" hidden role="dialog" aria-label="Chat sedang gangguan">
+    <div class="chat-offline-panel" id="chatOfflinePanel" hidden role="dialog" aria-label="Chatbot sedang tidak terkoneksi">
         <div class="cop-header">Halo! 👋</div>
         <div class="cop-body">
-            <p>Yah, asisten virtualnya lagi <strong>under construction</strong> 🚧 — nggak bisa konek ke server chat kami.
-                Coba beberapa saat lagi, atau langsung:</p>
+            <p>Chatbot kami <strong>saat ini tidak terkoneksi</strong> ke server. Coba beberapa saat lagi, atau langsung:</p>
             <a href="https://wa.me/6285216758721?text=Halo%20RoboKomputer,%20chatbot-nya%20lagi%20gangguan"
                 target="_blank" rel="noopener" class="cop-wa"><i class="fab fa-whatsapp"></i> Chat via WhatsApp</a>
+            <button type="button" class="cop-retry" id="chatRetryBtn">Coba lagi</button>
         </div>
     </div>
 
-    <!-- n8n Chat Widget (diconnect/comment sementara karena platform/chatbot tidak konek) -->
-    <!--
+    <!-- n8n Chat Widget + validasi system health (hijau = online, oranye = offline) -->
     <script type="module">
-        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
-
-        // Webhook Chat Trigger n8n (via Cloudflare Tunnel) — ganti di sini kalau URL tunnel berubah
-        //var N8N_WEBHOOK_URL = 'https://offer-texture-apr-iso.trycloudflare.com/webhook/ec30ced0-2ef3-4017-b966-1e41a20c96c6/chat';
-        var N8N_WEBHOOK_URL = 'https://connecticut-moscow-buf-region.trycloudflare.com/webhook/ec30ced0-2ef3-4017-b966-1e41a20c96c6/chat';
-        var WA_LINK = 'https://wa.me/6285216758721?text=Halo%20RoboKomputer,%20chatbot-nya%20lagi%20gangguan';
-
-        var chatInited = false;
-        function initN8nChat() {
-            if (chatInited) return;
-            chatInited = true;
-            createChat({
-                webhookUrl: N8N_WEBHOOK_URL,
-                mode: 'window',
-                defaultLanguage: 'id',
-                loadPreviousSession: true,
-                showWelcomeScreen: false,
-                initialMessages: [
-                    'Halo! 👋',
-                    'Ane asisten virtual RoboKomputer. Mau tanya soal jasa pembuatan aplikasi atau service laptop? Silakan!'
-                ],
-                i18n: {
-                    id: {
-                        title: 'Halo! 👋',
-                        subtitle: 'Tanya apa aja soal layanan RoboKomputer, kami siap bantu.',
-                        footer: '',
-                        getStarted: 'Mulai Chat',
-                        inputPlaceholder: 'Ketik pesan...',
-                        closeButtonTooltip: 'Tutup chat',
-                    },
-                },
-            });
-        }
-
-        // Health check: persis kayak request widget. Kalau n8n unreachable (tunnel mati/dll),
-        // fetch-nya THROW (kena CORS/network) → kita anggap offline.
-        function isChatOnline() {
-            return fetch(N8N_WEBHOOK_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ sessionId: 'health-check', action: 'loadPreviousSession' })
-            }).then(function () { return true; }).catch(function () { return false; });
-        }
-
-        // Ganti pesan "Error in workflow" bawaan widget jadi pesan ramah + arahkan ke WA
-        // (widget @n8n/chat nggak nyediain opsi resmi buat ngubah teks error, jadi kita intercept DOM-nya)
         (function () {
+            var N8N_WEBHOOK_URL = 'https://5678-agq7iqsxt5h5vdkbhfdeyaoxau.instabox.tech/webhook/chatbot-landingpage/chat';
+            var N8N_HEALTH_URL = 'https://5678-agq7iqsxt5h5vdkbhfdeyaoxau.instabox.tech/healthz';
+            var WA_LINK = 'https://wa.me/6285216758721?text=Halo%20RoboKomputer,%20chatbot-nya%20lagi%20gangguan';
+            var RECHECK_MS = 60000;
+            var HINT_TIMEOUT_MS = 6000;
+
+            var offlineToggle = document.getElementById('chatOfflineToggle');
+            var offlinePanel = document.getElementById('chatOfflinePanel');
+            var offlineHint = document.getElementById('chatOfflineHint');
+            var offlineHintClose = document.getElementById('chatOfflineHintClose');
+            var retryBtn = document.getElementById('chatRetryBtn');
+
+            var chatBundlePromise = null;
+            var chatInited = false;
+            var onlineState = null;
+            var checking = false;
+            var hintTimer = null;
+            var hintDismissed = false;
+            var panelTimer = null;
+
+            function initN8nChat() {
+                if (chatInited || chatBundlePromise) return chatBundlePromise;
+                chatBundlePromise = import('https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js')
+                    .then(function (mod) {
+                        mod.createChat({
+                            webhookUrl: N8N_WEBHOOK_URL,
+                            mode: 'window',
+                            showWelcomeScreen: false,
+                            initialMessages: [
+                                'Halo! 👋 Selamat datang di RoboKomputer.',
+                                'Ada yang bisa kami bantu?'
+                            ],
+                            i18n: {
+                                en: {
+                                    title: 'Chat RoboKomputer',
+                                    subtitle: 'Tanya seputar layanan kami.',
+                                    footer: '',
+                                    getStarted: 'Mulai Chat',
+                                    inputPlaceholder: 'Ketik pertanyaan Anda...',
+                                    closeButtonTooltip: 'Tutup'
+                                }
+                            }
+                        });
+                        chatInited = true;
+                        return true;
+                    })
+                    .catch(function (err) {
+                        console.warn('[chat] gagal memuat widget n8n:', err);
+                        chatBundlePromise = null;
+                        return false;
+                    });
+                return chatBundlePromise;
+            }
+
+            // /healthz nggak punya header CORS → dipakai sebagai probe "server hidup"
+            // (mode no-cors: opaque response berarti host bisa dihubungi).
+            function pingSystem() {
+                return fetch(N8N_HEALTH_URL, { method: 'GET', mode: 'no-cors', cache: 'no-store' })
+                    .then(function () { return true; })
+                    .catch(function () { return false; });
+            }
+
+            // Probe workflow: request persis seperti widget saat load session.
+            // Endpoint ini mengizinkan CORS untuk https://robo.work.gd.
+            function pingWorkflow() {
+                return fetch(N8N_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId: 'health-check-' + Date.now(), action: 'loadPreviousSession' }),
+                    cache: 'no-store'
+                }).then(function (res) { return res.ok; })
+                    .catch(function () { return false; });
+            }
+
+            function checkHealth() {
+                if (checking) return Promise.resolve(onlineState === true);
+                checking = true;
+                return Promise.all([pingSystem(), pingWorkflow()])
+                    .then(function (res) { return res[0] && res[1]; })
+                    .catch(function () { return false; })
+                    .then(function (ok) { checking = false; return ok; });
+            }
+
+            function hideHint() {
+                if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+                if (offlineHint) offlineHint.hidden = true;
+            }
+
+            function showHint() {
+                if (hintDismissed || !offlineHint) return;
+                offlineHint.hidden = false;
+                if (hintTimer) clearTimeout(hintTimer);
+                hintTimer = setTimeout(hideHint, HINT_TIMEOUT_MS);
+            }
+
+            function closePanel() {
+                if (panelTimer) { clearTimeout(panelTimer); panelTimer = null; }
+                if (!offlinePanel) return;
+                offlinePanel.classList.add('is-hiding');
+                setTimeout(function () {
+                    offlinePanel.hidden = true;
+                    offlinePanel.classList.remove('is-hiding');
+                }, 300);
+            }
+
+            function applyState(online) {
+                var changed = onlineState !== online;
+                onlineState = online;
+
+                if (online) {
+                    document.body.classList.remove('chat-force-offline');
+                    if (offlineToggle) offlineToggle.hidden = true;
+                    if (offlinePanel) { offlinePanel.hidden = true; offlinePanel.classList.remove('is-hiding'); }
+                    hideHint();
+                    initN8nChat().then(function (ok) {
+                        if (!ok && onlineState === true) applyState(false);
+                    });
+                } else {
+                    // Sembunyikan toggle asli widget supaya yang kelihatan cuma toggle oranye.
+                    document.body.classList.add('chat-force-offline');
+                    if (offlineToggle) offlineToggle.hidden = false;
+                    hideHint();
+                    if (changed) hintDismissed = false;
+                    showHint();
+                }
+            }
+
+            function refreshState(opts) {
+                opts = opts || {};
+                return checkHealth().then(function (online) {
+                    applyState(online);
+                    if (online && opts.openChat && chatInited) {
+                        setTimeout(function () {
+                            var t = document.querySelector('.chat-window-toggle');
+                            if (t) t.click();
+                        }, 350);
+                    }
+                    return online;
+                });
+            }
+
+            if (offlineToggle) {
+                offlineToggle.addEventListener('click', function () {
+                    refreshState({ openChat: true }).then(function (online) {
+                        if (online || !offlinePanel) return;
+                        if (panelTimer) { clearTimeout(panelTimer); panelTimer = null; }
+                        var isHidden = offlinePanel.hidden;
+                        offlinePanel.hidden = !isHidden;
+                        offlinePanel.classList.remove('is-hiding');
+                        if (!isHidden) { closePanel(); return; }
+                        hideHint();
+                        panelTimer = setTimeout(closePanel, 6000);
+                    });
+                });
+            }
+            if (retryBtn) {
+                retryBtn.addEventListener('click', function () { refreshState({ openChat: true }); });
+            }
+            if (offlineHintClose) {
+                offlineHintClose.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    hintDismissed = true;
+                    hideHint();
+                });
+            }
+            if (offlineHint) {
+                offlineHint.addEventListener('click', function () {
+                    if (offlineToggle) offlineToggle.click();
+                });
+            }
+
+            // Widget nggak nyediain opsi resmi buat ganti teks error / ikon,
+            // jadi kita intercept DOM-nya.
             var ERROR_TEXT = 'Error in workflow';
             var FRIENDLY_HTML = 'Yah, asistennya lagi gangguan 😅 Coba beberapa saat lagi, atau langsung '
                 + '<a href="' + WA_LINK + '" target="_blank" rel="noopener"><strong>chat via WhatsApp</strong></a> ya!';
@@ -1393,10 +1520,8 @@
                         el.classList.add('chat-error-friendly');
                     }
                 });
-                // Ganti ikon bubble bawaan widget jadi ikon headset (virtual assistant).
-                // Ikon chevron (saat chat terbuka) dibiarkan apa adanya.
                 var t = document.querySelector('.chat-window-toggle');
-                if (t && !t.querySelector('.rk-headset')) {
+                if (t && !t.querySelector('.rk-headset-img')) {
                     var svg = t.querySelector('svg');
                     if (svg) {
                         var path = svg.querySelector('path');
@@ -1412,116 +1537,16 @@
                     }
                 }
             }).observe(document.body, { childList: true, subtree: true, characterData: true });
-        })();
 
-        // Offline UI: toggle custom yang ngecek ulang tiap diklik — kalau server udah hidup, widget asli langsung dimuat
-        var offlineToggle = document.getElementById('chatOfflineToggle');
-        var offlinePanel = document.getElementById('chatOfflinePanel');
-        var offlineHint = document.getElementById('chatOfflineHint');
-        var offlineHintClose = document.getElementById('chatOfflineHintClose');
-        function openRealChat() {
-            if (offlineToggle) offlineToggle.hidden = true;
-            if (offlinePanel) offlinePanel.hidden = true;
-            if (offlineHint) offlineHint.hidden = true;
-            initN8nChat();
-            setTimeout(function () {
-                var t = document.querySelector('.chat-window-toggle');
-                if (t) t.click();
-            }, 400);
-        }
-        isChatOnline().then(function (online) {
-            if (online) {
-                initN8nChat();
-            } else {
-                if (offlineToggle) offlineToggle.hidden = false;
-                if (offlineHint) offlineHint.hidden = false; // label under construction langsung kelihatan
-            }
-        });
-        if (offlineToggle) offlineToggle.addEventListener('click', function () {
-            isChatOnline().then(function (online) {
-                if (online) {
-                    openRealChat();
-                } else if (offlinePanel) {
-                    offlinePanel.hidden = !offlinePanel.hidden;
-                    if (offlineHint) offlineHint.hidden = true; // panel kebuka, hint disembunyikan biar nggak dobel
-                }
+            // Cek saat load, tiap menit, dan pas tab dibuka lagi.
+            refreshState();
+            setInterval(function () { refreshState(); }, RECHECK_MS);
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden) refreshState();
             });
-        });
-        if (offlineHintClose) offlineHintClose.addEventListener('click', function (e) {
-            e.stopPropagation();
-            if (offlineHint) offlineHint.hidden = true;
-        });
-        if (offlineHint) offlineHint.addEventListener('click', function () {
-            if (offlineToggle) offlineToggle.click(); // klik hint = buka panel info
-        });
-    </script>
-    -->
-
-    <!-- Chat offline fallback (Chatbot Under Construction) dengan auto-hide setelah 2 detik -->
-    <script>
-        (function () {
-            var offlineToggle = document.getElementById('chatOfflineToggle');
-            var offlinePanel = document.getElementById('chatOfflinePanel');
-            var offlineHint = document.getElementById('chatOfflineHint');
-            var offlineHintClose = document.getElementById('chatOfflineHintClose');
-            var chatTimer = null;
-
-            if (offlineToggle) offlineToggle.hidden = false;
-            if (offlineHint) {
-                offlineHint.hidden = false;
-                // Pop-up notif "Chatbot lagi Under Construction..." maksimal 3 detik, lalu ditutup otomatis
-                setTimeout(function () {
-                    if (offlineHint) offlineHint.hidden = true;
-                }, 3000);
-            }
-
-            function closeChatPanel() {
-                if (chatTimer) {
-                    clearTimeout(chatTimer);
-                    chatTimer = null;
-                }
-                if (!offlinePanel) return;
-                offlinePanel.classList.add('is-hiding');
-                setTimeout(function () {
-                    offlinePanel.hidden = true;
-                    offlinePanel.classList.remove('is-hiding');
-                }, 300);
-            }
-
-            if (offlineToggle) {
-                offlineToggle.addEventListener('click', function () {
-                    if (!offlinePanel) return;
-                    if (chatTimer) {
-                        clearTimeout(chatTimer);
-                        chatTimer = null;
-                    }
-                    var isHidden = offlinePanel.hidden;
-                    if (isHidden) {
-                        offlinePanel.hidden = false;
-                        offlinePanel.classList.remove('is-hiding');
-                        if (offlineHint) offlineHint.hidden = true;
-
-                        chatTimer = setTimeout(function () {
-                            closeChatPanel();
-                        }, 2000);
-                    } else {
-                        closeChatPanel();
-                    }
-                });
-            }
-            if (offlineHintClose) {
-                offlineHintClose.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    if (offlineHint) offlineHint.hidden = true;
-                });
-            }
-            if (offlineHint) {
-                offlineHint.addEventListener('click', function () {
-                    if (offlineToggle) offlineToggle.click();
-                });
-            }
         })();
     </script>
+
 
     <!-- Service Worker: cache aset biar kunjungan berikutnya instan -->
     <script>
