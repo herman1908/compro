@@ -1137,13 +1137,26 @@ main{
     --chat--window--height: 560px;
     --chat--window--bottom: 22px;
     --chat--window--right: 22px;
+
+    /* Tema neubrutalism landing page, dipakai chat window & toggle */
+    --chat-neo-paper: #FFF9EF;
+    --chat-neo-sun: #FFE08A;
+    --chat-neo-accent: #F36F21;
+    --chat-neo-ink: #141414;
+    --chat-neo-shadow: #4A4A4A;       /* shadow solid abu-abu tua */
+    --chat-neo-grid: rgba(20,20,20,.12);
 }
 
 /* Toggle chat: border hitam + hard shadow khas neubrutalism */
 .chat-window-toggle{
+    position: relative !important; /* jadi anchoring buat ikon goggle */
     border: 3px solid #141414 !important;
     box-shadow: 4px 4px 0 #141414 !important;
     transition: transform 0.25s ease !important;
+}
+/* SVG bawaan widget tetap di DOM (Vue butuh node-nya), tapi tak terlihat */
+.chat-window-toggle > svg{
+    display: none !important;
 }
 /* Ikon robot pengganti bubble bawaan widget — goyang manja biar ngundang klik */
 .chat-window-toggle .rk-headset{
@@ -1165,6 +1178,14 @@ main{
     animation: robotNudge 3s ease-in-out infinite;
     transform-origin: 50% 80%;
 }
+/* Ikon ditaruh di atas SVG asli widget (SVG-nya tetap ada biar Vue nggak error) */
+.chat-window-toggle .rk-headset-img{
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    pointer-events: none;
+    z-index: 1;
+}
 @keyframes robotNudge{
     0%, 88%, 100%{ transform: rotate(0deg); }
     90%{ transform: rotate(-12deg); }
@@ -1175,6 +1196,20 @@ main{
 }
 .chat-window-toggle:hover{
     transform: scale(1.08) !important;
+}
+/* neo-plus.css memaksa shadow hitam untuk semua tombol bulat;
+   di sini kita timpa khusus tombol chat dengan abu-abu tua. */
+html body .chat-window-toggle,
+html body .chat-offline-toggle{
+    box-shadow: 4px 4px 0 var(--chat-neo-shadow) !important;
+}
+html body .chat-window-toggle:hover,
+html body .chat-offline-toggle:hover{
+    box-shadow: 5px 5px 0 var(--chat-neo-shadow) !important;
+}
+html body .chat-window-toggle:active,
+html body .chat-offline-toggle:active{
+    box-shadow: 0 0 0 var(--chat-neo-shadow) !important;
 }
 /* Dot hijau online ala IG/TikTok — toggle asli cuma muncul kalau server n8n online */
 .chat-window-toggle::after{
@@ -1232,12 +1267,97 @@ body.chat-force-offline .chat-window{
     text-decoration: underline;
 }
 
-/* Jendela chat: kartu sticker */
+/* Jendela chat: kartu neubrutalism — kertas krem bergaris kotak-kotak,
+   border hitam tebal, shadow solid abu-abu tua. */
 .chat-window{
-    border: 3px solid #141414 !important;
+    background: var(--chat-neo-paper) !important;
+    background-image:
+        linear-gradient(to right, var(--chat-neo-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--chat-neo-grid) 1px, transparent 1px) !important;
+    background-size: 22px 22px !important;
+    border: 3px solid var(--chat-neo-ink) !important;
     border-radius: 14px !important;
-    box-shadow: 6px 6px 0 #141414 !important;
+    box-shadow: 7px 7px 0 var(--chat-neo-shadow) !important;
     overflow: hidden !important;
+}
+.chat-header{
+    background: var(--chat-neo-sun) !important;
+    color: var(--chat-neo-ink) !important;
+    border-bottom: 3px solid var(--chat-neo-ink) !important;
+    padding: 14px 16px !important;
+}
+.chat-header .chat-heading h1,
+.chat-header p{
+    color: var(--chat-neo-ink) !important;
+    font-weight: 700 !important;
+}
+.chat-header .chat-heading h1{
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.02em !important;
+}
+.chat-header p{
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    opacity: .85;
+}
+.chat-close-button{
+    color: var(--chat-neo-ink) !important;
+    border: 2px solid var(--chat-neo-ink) !important;
+    border-radius: 8px !important;
+    background: var(--chat-neo-paper) !important;
+}
+.chat-close-button:hover{
+    background: var(--chat-neo-accent) !important;
+}
+/* Grid tetap kelihatan di area percakapan */
+.chat-body{
+    background: transparent !important;
+}
+.chat-messages-list{
+    background: transparent !important;
+}
+/* Bubble pesan: kotak dengan border hitam + shadow abu-abu tua */
+.chat-message{
+    border: 2px solid var(--chat-neo-ink) !important;
+    border-radius: 10px !important;
+    box-shadow: 3px 3px 0 var(--chat-neo-shadow) !important;
+    font-weight: 500;
+}
+.chat-message-from-bot{
+    background: #fff !important;
+    color: var(--chat-neo-ink) !important;
+}
+.chat-message-from-user{
+    background: #2563eb !important;
+    color: #fff !important;
+}
+/* Footer / input: kartu krem dengan border tebal */
+.chat-footer{
+    background: var(--chat-neo-paper) !important;
+    border-top: 3px solid var(--chat-neo-ink) !important;
+}
+.chat-input{
+    background: #fff !important;
+    border: 2px solid var(--chat-neo-ink) !important;
+    border-radius: 10px !important;
+    box-shadow: 3px 3px 0 var(--chat-neo-shadow) !important;
+}
+html body .chat-input textarea{
+    color: var(--chat-neo-ink) !important;
+}
+.chat-input textarea::placeholder{
+    color: #6b6b6b !important;
+}
+.chat-input-send-button{
+    background: var(--chat-neo-accent) !important;
+    color: var(--chat-neo-ink) !important;
+    border: 2px solid var(--chat-neo-ink) !important;
+    border-radius: 8px !important;
+}
+.chat-input-send-button:disabled{
+    background: #E8E4DB !important;
+    color: #8a8a8a !important;
 }
 
 @media (max-width: 480px){
@@ -1263,14 +1383,18 @@ body.chat-force-offline .chat-window{
     right: 96px; /* nongol di kiri tombol offline */
     bottom: 38px;
     max-width: 260px;
-    background: #FFF4E5;
-    border: 3px solid #141414;
+    background: var(--chat-neo-paper);
+    background-image:
+        linear-gradient(to right, var(--chat-neo-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--chat-neo-grid) 1px, transparent 1px);
+    background-size: 18px 18px;
+    border: 3px solid var(--chat-neo-ink);
     border-radius: 12px;
-    box-shadow: 4px 4px 0 #141414;
+    box-shadow: 4px 4px 0 var(--chat-neo-shadow);
     padding: 10px 34px 10px 12px;
     font-size: 14px;
     line-height: 1.4;
-    color: #141414;
+    color: var(--chat-neo-ink);
     z-index: 95;
     cursor: pointer;
     animation: hintPop 0.3s ease;
@@ -1305,9 +1429,9 @@ body.chat-force-offline .chat-window{
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: #1F4EBD;
-    color: #F36F21; /* ikon oranye "Komputer" — kombo logo */
-    border: 3px solid #141414;
+    background: #2563eb;
+    color: var(--chat-neo-accent); /* ikon oranye "Komputer" — kombo logo */
+    border: 3px solid var(--chat-neo-ink);
     font-size: 24px;
     cursor: pointer;
     z-index: 95;
@@ -1323,10 +1447,10 @@ body.chat-force-offline .chat-window{
     bottom: 168px; /* di atas tombol WA float biar nggak numpuk */
     width: 300px;
     max-width: calc(100vw - 44px);
-    background: #fff;
-    border: 3px solid #141414;
+    background: var(--chat-neo-paper);
+    border: 3px solid var(--chat-neo-ink);
     border-radius: 14px;
-    box-shadow: 5px 5px 0 #141414;
+    box-shadow: 5px 5px 0 var(--chat-neo-shadow);
     z-index: 95;
     overflow: hidden;
     opacity: 1;
@@ -1338,8 +1462,9 @@ body.chat-force-offline .chat-window{
     transform: translateY(10px);
 }
 .chat-offline-panel .cop-header{
-    background: #101330;
-    color: #fff;
+    background: var(--chat-neo-sun);
+    color: var(--chat-neo-ink);
+    border-bottom: 3px solid var(--chat-neo-ink);
     padding: 12px 16px;
     font-weight: 700;
     font-size: 18px;

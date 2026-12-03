@@ -1527,12 +1527,13 @@
                         var path = svg.querySelector('path');
                         var isChevron = path && (path.getAttribute('d') || '').indexOf('M7.41,8.58') === 0;
                         if (!isChevron) {
+                            // SVG asli dibiarkan di DOM (biar Vue nggak error), tapi disembunyikan via CSS.
                             var s = document.createElement('img');
                             s.src = 'images/goggle-red.png';
                             s.alt = 'Asisten Robo';
                             s.className = 'rk-headset-img';
                             s.setAttribute('aria-hidden', 'true');
-                            svg.replaceWith(s);
+                            t.appendChild(s);
                         }
                     }
                 }
