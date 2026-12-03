@@ -1363,6 +1363,7 @@
                             webhookUrl: N8N_WEBHOOK_URL,
                             mode: 'window',
                             showWelcomeScreen: false,
+                            showWindowCloseButton: true,
                             initialMessages: [
                                 'Halo! 👋 Selamat datang di RoboKomputer.',
                                 'Ada yang bisa kami bantu?'
@@ -1387,6 +1388,50 @@
                         return false;
                     });
                 return chatBundlePromise;
+            }
+
+            // Template prompt cepat — dikirim lewat input widget yang sama.
+            var QUICK_REPLIES = [
+                "Assalamu'alaikum",
+                'Halo',
+                'Selamat Pagi',
+                'Bisa tolong bantu Bikinkan Website Landing Page',
+                'Bikin aplikasi web / desktop',
+                'Service laptop',
+                'Konsultasi gratis',
+                'Info harga & paket'
+            ];
+
+            function sendQuickReply(text) {
+                var ta = document.querySelector('.chat-input textarea');
+                var send = document.querySelector('.chat-input-send-button');
+                if (!ta || !send) return;
+                ta.value = text;
+                ta.dispatchEvent(new Event('input', { bubbles: true }));
+                setTimeout(function () {
+                    if (!send.disabled) send.click();
+                }, 30);
+            }
+
+            function injectQuickReplies() {
+                var footer = document.querySelector('.chat-footer');
+                if (!footer || footer.querySelector('.chat-quick-replies')) return;
+                var box = document.createElement('div');
+                box.className = 'chat-quick-replies';
+                var label = document.createElement('span');
+                label.className = 'qr-label';
+                label.textContent = 'Coba tanya:';
+                box.appendChild(label);
+                QUICK_REPLIES.forEach(function (text) {
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'qr-chip';
+                    b.textContent = text;
+                    b.setAttribute('title', text);
+                    b.addEventListener('click', function () { sendQuickReply(text); });
+                    box.appendChild(b);
+                });
+                footer.insertBefore(box, footer.firstChild);
             }
 
             // /healthz nggak punya header CORS → dipakai sebagai probe "server hidup"
@@ -1512,6 +1557,7 @@
             var FRIENDLY_HTML = 'Yah, asistennya lagi gangguan 😅 Coba beberapa saat lagi, atau langsung '
                 + '<a href="' + WA_LINK + '" target="_blank" rel="noopener"><strong>chat via WhatsApp</strong></a> ya!';
             new MutationObserver(function () {
+                injectQuickReplies();
                 document.querySelectorAll('.chat-message').forEach(function (el) {
                     if (el.dataset.errFixed) return;
                     if (el.textContent.trim() === ERROR_TEXT) {
@@ -1538,6 +1584,17 @@
                     }
                 }
             }).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+            // Versi @n8n/chat ini cuma emit event "close" tanpa listener,
+            // jadi tombol close-nya kita hubungkan manual ke toggle widget.
+            document.addEventListener('click', function (e) {
+                var btn = e.target && e.target.closest ? e.target.closest('.chat-close-button') : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopPropagation();
+                var t = document.querySelector('.chat-window-toggle');
+                if (t) t.click();
+            }, true);
 
             // Cek saat load, tiap menit, dan pas tab dibuka lagi.
             refreshState();

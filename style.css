@@ -1306,6 +1306,7 @@ body.chat-force-offline .chat-window{
     border: 2px solid var(--chat-neo-ink) !important;
     border-radius: 8px !important;
     background: var(--chat-neo-paper) !important;
+    box-shadow: 2px 2px 0 var(--chat-neo-shadow) !important;
 }
 .chat-close-button:hover{
     background: var(--chat-neo-accent) !important;
@@ -1358,6 +1359,47 @@ html body .chat-input textarea{
 .chat-input-send-button:disabled{
     background: #E8E4DB !important;
     color: #8a8a8a !important;
+}
+/* Template prompt cepat di atas kolom input */
+.chat-quick-replies{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 10px 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--chat-neo-ink) var(--chat-neo-paper);
+}
+.chat-quick-replies .qr-label{
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--chat-neo-ink);
+}
+.chat-quick-replies .qr-chip{
+    flex: 0 0 auto;
+    background: var(--chat-neo-sun);
+    color: var(--chat-neo-ink);
+    border: 2px solid var(--chat-neo-ink);
+    border-radius: 8px;
+    box-shadow: 2px 2px 0 var(--chat-neo-shadow);
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.chat-quick-replies .qr-chip:hover{
+    background: #fff;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--chat-neo-shadow);
+}
+.chat-quick-replies .qr-chip:active{
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--chat-neo-shadow);
 }
 
 @media (max-width: 480px){
