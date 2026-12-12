@@ -185,20 +185,20 @@
             <i class="fas fa-bars" id="menuIcon"></i>
         </div>
         <nav class="nav-dropdown" id="navDropdown">
-            <a href="#" data-go="0">Beranda</a>
+            <a href="#1pos" data-go="0">Beranda</a>
             <a href="#" id="aboutLink">Tentang Kami</a>
             <div class="has-sub">
                 <a href="#" id="layananToggle">Layanan <i class="fas fa-chevron-down chev"></i></a>
                 <div class="sub" id="layananSub">
-                    <a href="#" data-go="1">Real-time Attendance</a>
-                    <a href="#" data-go="0">Face Recognition</a>
-                    <a href="#" data-go="2">Dashboard Tracking</a>
-                    <a href="#" data-go="3">Traceability</a>
-                    <a href="#" data-go="4">Landing Page</a>
-                    <a href="#" data-go="5">Service Laptop</a>
+                    <a href="#2realtime" data-go="1">Real-time Attendance</a>
+                    <a href="#1pos" data-go="0">Face Recognition</a>
+                    <a href="#3dashboard" data-go="2">Dashboard Tracking</a>
+                    <a href="#4traceability" data-go="3">Traceability</a>
+                    <a href="#5landingpage" data-go="4">Landing Page</a>
+                    <a href="#6service" data-go="5">Service Laptop</a>
                 </div>
             </div>
-            <a href="#" data-go="5">Kontak</a>
+            <a href="#6service" data-go="5">Kontak</a>
             <a href="https://wa.me/6285216758721?text=Halo%20RoboKomputer,%20mau%20konsultasi%20gratis" target="_blank" rel="noopener" class="cta">Konsultasi Gratis</a>
             <div class="visitor-line nav-visitor">
                 <i class="fas fa-eye"></i>
@@ -207,7 +207,7 @@
         </nav>
         <div class="swiper">
             <div class="swiper-wrapper">
-                <div class="swiper-slide first" data-title="POS Kasir Modern" data-desc="Point of Sales (Sistem Kasir) Memudahkan proses transaksi, dengan fitur lengkap dan modern.">
+                <div class="swiper-slide first" data-hash="1pos" data-title="POS Kasir Modern" data-desc="Point of Sales (Sistem Kasir) Memudahkan proses transaksi, dengan fitur lengkap dan modern.">
                     <div class="red"></div>
                     <div class="black"></div>
                     <div class="content">
@@ -233,7 +233,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="swiper-slide" data-title="Real-time Attendance Monitor" data-desc="Pantau kehadiran real-time dengan integrasi database, sinkronisasi perangkat, dan UI informatif.">
+                <div class="swiper-slide" data-hash="2realtime" data-title="Real-time Attendance Monitor" data-desc="Pantau kehadiran real-time dengan integrasi database, sinkronisasi perangkat, dan UI informatif.">
                     <div class="yellow"></div>
                     <div class="black"></div>
                     <div class="content">
@@ -258,7 +258,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="swiper-slide" data-title="Dashboard Tracking" data-desc="Pantau semua aktivitas real-time dalam satu dashboard tracking yang visual dan mudah dipahami.">
+                <div class="swiper-slide" data-hash="3dashboard" data-title="Dashboard Tracking" data-desc="Pantau semua aktivitas real-time dalam satu dashboard tracking yang visual dan mudah dipahami.">
                     <div class="blue"></div>
                     <div class="black"></div>
                     <div class="content">
@@ -283,7 +283,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="swiper-slide" data-title="Traceability" data-desc="Telusuri riwayat data end-to-end dengan sistem traceability yang akurat dan transparan Realisasi Tepat Sasaran.">
+                <div class="swiper-slide" data-hash="4traceability" data-title="Traceability" data-desc="Telusuri riwayat data end-to-end dengan sistem traceability yang akurat dan transparan Realisasi Tepat Sasaran.">
                     <div class="green"></div>
                     <div class="black"></div>
                     <div class="content">
@@ -308,7 +308,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="swiper-slide" id="lpSlide" data-title="Landing Page" data-desc="Tampilkan profil dan layanan Bisnis atau UMKM Anda dalam landing page yang cepat, modern, dan responsif, dan Dilengkapi Basic SEO.">
+                <div class="swiper-slide" id="lpSlide" data-hash="5landingpage" data-title="Landing Page" data-desc="Tampilkan profil dan layanan Bisnis atau UMKM Anda dalam landing page yang cepat, modern, dan responsif, dan Dilengkapi Basic SEO.">
                     <div class="purple"></div>
                     <div class="black"></div>
                     <div class="content">
@@ -360,7 +360,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="swiper-slide" data-title="Service Laptop Profesional" data-desc="Laptop lemot, rusak, atau kena virus? Diagnosa GRATIS, sparepart berkualitas, pengerjaan cepat & bergaransi di Tangerang.">
+                <div class="swiper-slide" data-hash="6service" data-title="Service Laptop Profesional" data-desc="Laptop lemot, rusak, atau kena virus? Diagnosa GRATIS, sparepart berkualitas, pengerjaan cepat & bergaransi di Tangerang.">
                     <div class="orange"></div>
                     <div class="black"></div>
                     <div class="content">
@@ -386,7 +386,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="swiper-slide" id="testiSlide" data-title="Testimoni Klien" data-desc="Apa kata klien tentang layanan dan aplikasi RoboKomputer — ulasan jujur dari pengguna langsung.">
+                <div class="swiper-slide" id="testiSlide" data-hash="7testimoni" data-title="Testimoni Klien" data-desc="Apa kata klien tentang layanan dan aplikasi RoboKomputer — ulasan jujur dari pengguna langsung.">
                     <div class="gold"></div>
                     <div class="black"></div>
                     <div class="content">
@@ -506,6 +506,68 @@
                 gsap.fromTo('.slide-info', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' });
             }
         }
+
+        // ===== Nama halaman tiap slide (URL hash / deep link) =====
+        // Contoh: index.html#1pos, #2realtime, #3dashboard, ...
+        // Nama diambil dari atribut data-hash pada masing-masing slide.
+        (function () {
+            var slides = document.querySelectorAll('.swiper-slide');
+            var names = Array.prototype.map.call(slides, function (slide) {
+                return slide.getAttribute('data-hash') || '';
+            });
+            if (!names.length) return;
+
+            var applyingHash = false;
+
+            function indexFromHash() {
+                var h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+                if (!h) return -1;
+                for (var i = 0; i < names.length; i++) {
+                    if (names[i] && names[i].toLowerCase() === h) return i;
+                }
+                return -1;
+            }
+
+            function setHash(idx, replace) {
+                var name = names[idx];
+                if (!name) return;
+                var target = '#' + name;
+                if (window.location.hash === target) return;
+                applyingHash = true;
+                try {
+                    if (replace) window.history.replaceState(null, '', target);
+                    else window.history.pushState(null, '', target);
+                } catch (e) {
+                    window.location.hash = name;
+                }
+                applyingHash = false;
+            }
+
+            function goFromHash() {
+                if (applyingHash || !swiper) return;
+                var idx = indexFromHash();
+                if (idx < 0 || idx === swiper.activeIndex) return;
+                applyingHash = true;
+                swiper.slideTo(idx, 0);
+                applyingHash = false;
+                updateBrand(swiper);
+                playSlideAnim(idx);
+            }
+
+            window.addEventListener('hashchange', goFromHash);
+            window.addEventListener('popstate', goFromHash);
+
+            // Saat dibuka dengan hash => langsung ke slide itu; tanpa hash => tulis nama slide 1
+            if (indexFromHash() >= 0) goFromHash();
+            else setHash(swiper ? swiper.activeIndex : 0, true);
+
+            // Setiap perpindahan slide (geser, mousewheel, menu, tombol) ikut update URL
+            if (swiper) {
+                swiper.on('slideChange', function () {
+                    if (!applyingHash) setHash(swiper.activeIndex, false);
+                });
+            }
+        })();
 
         // Tampilkan tombol hanya jika deskripsi kepotong (mobile)
         function updateDescToggle() {
